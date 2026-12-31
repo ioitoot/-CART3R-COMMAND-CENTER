@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>CART3R.JAILBREAK | Command Center</title>
+<style>
+:root{--bg:#08080b;--panel:#121216;--panel2:#19191f;--red:#ff2348;--muted:#a6a6b2;--line:#51202b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#241018 0,#08080b 48%);color:#f5f5f7;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:24px 18px 18px;border-bottom:1px solid var(--line);background:#09090bd9;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-weight:900;letter-spacing:1px;color:#fff;font-size:22px}.brand b{color:var(--red);text-shadow:0 0 16px #ff234866}
+.sub{color:var(--muted);font-size:12px;margin-top:5px}.wrap{max-width:1050px;margin:auto;padding:18px 14px 90px}
+.status{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{border:1px solid var(--line);background:#160e12;padding:7px 11px;border-radius:30px;font-size:12px;color:#ff9aaa}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+button,.card{border:1px solid #38202a;background:linear-gradient(145deg,#19151a,#101014);color:#f5f5f7;border-radius:14px;padding:14px;text-align:right}
+button{cursor:pointer;font:inherit;transition:.18s}button:hover,button.active{border-color:var(--red);box-shadow:0 0 16px #ff234822;transform:translateY(-1px)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 20px}nav button{font-size:12px;text-align:center;padding:12px 5px}
+h1{font-size:22px;margin:8px 0 14px}h2{font-size:17px;margin:0 0 12px;color:#ff7188}.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.panel{display:none}.panel.show{display:block}.card strong{display:block;margin-bottom:6px}.card small{color:var(--muted)}
+.search{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0c0c10;color:white;font:inherit;margin:10px 0 14px}
+.cmd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;padding:12px;border:1px solid #38202a;background:#111116;border-radius:12px}.cmd code{color:#ff8295;direction:ltr}.copy{padding:7px 11px;background:#35101a;border-color:#792336;font-size:12px}
+textarea{width:100%;min-height:145px;background:#09090d;color:#f5f5f7;border:1px solid var(--line);border-radius:12px;padding:12px;font:13px ui-monospace,monospace;direction:ltr}
+footer{text-align:center;color:#777;font-size:11px;margin-top:28px}
+@media(min-width:700px){nav{grid-template-columns:repeat(8,1fr)}}
+</style></head>
+<body>
+<header><div class="brand">CART3R.<b>JAILBREAK</b></div><div class="sub">COMMAND CENTER · إصدار 2.1 · واجهة مطوّر محلية</div></header>
+<main class="wrap">
+<div class="status"><span class="pill">● النظام: جاهز</span><span class="pill">الوضع: محلي</span><span class="pill">الأمان: مفعّل</span></div>
+<nav id="nav">
+<button class="active" data-tab="dashboard">الرئيسية</button><button data-tab="commands">الأوامر</button><button data-tab="lab">مختبر الكود</button><button data-tab="tools">الأدوات</button><button data-tab="security">الأمان</button><button data-tab="terms">الشروط</button><button data-tab="settings">الإعدادات</button><button data-tab="about">حول</button>
+</nav>
+<section id="dashboard" class="panel show"><h1>لوحة التحكم</h1><div class="grid">
+<div class="card"><strong>حالة النظام</strong><small>جاهز للعمل</small></div><div class="card"><strong>الإصدار</strong><small>2.1 Mobile</small></div><div class="card"><strong>الأقسام</strong><small>8 أقسام تفاعلية</small></div><div class="card"><strong>التخزين</strong><small>لا يتم إرسال بيانات</small></div></div><h2 style="margin-top:22px">وصول سريع</h2><div class="grid"><button data-jump="commands">استعراض الأوامر ←</button><button data-jump="lab">فتح مختبر الكود ←</button><button data-jump="security">مركز الأمان ←</button></div></section>
+<section id="commands" class="panel"><h1>دليل الأوامر</h1><input class="search" id="filter" placeholder="ابحث عن أمر..."><div id="commandList"></div></section>
+<section id="lab" class="panel"><h1>مختبر الكود</h1><p class="muted">مساحة محلية لكتابة الملاحظات أو نماذج الكود.</p><div class="grid"><div class="card">Python</div><div class="card">JavaScript</div><div class="card">HTML / CSS</div><div class="card">C#</div><div class="card">Unity</div><div class="card">Android</div><div class="card">API Development</div><div class="card">Project Architecture</div></div><h2 style="margin-top:18px">محرر سريع</h2><textarea id="editor" spellcheck="false" placeholder="// اكتب الكود أو الملاحظات هنا..."></textarea><p><button id="saveNote">حفظ الملاحظات على هذا الجهاز</button> <button id="clearNote">مسح</button></p><p class="muted" id="saveState"></p></section>
+<section id="tools" class="panel"><h1>أدوات المطوّر</h1><div class="grid"><div class="card"><strong>مولّد كود</strong><small>هيكلة أولية للمشاريع</small></div><div class="card"><strong>محلل أخطاء</strong><small>مراجعة رسائل الخطأ</small></div><div class="card"><strong>مهندس واجهات</strong><small>تخطيط UI/UX</small></div><div class="card"><strong>مخطط ملفات</strong><small>تنظيم بنية المشروع</small></div><div class="card"><strong>محلل أداء</strong><small>اقتراحات تحسين</small></div><div class="card"><strong>كاتب توثيق</strong><small>توثيق الاستخدام وواجهات API</small></div></div></section>
+<section id="security" class="panel"><h1>مركز الأمان</h1><div class="grid"><div class="card"><strong>Secure Coding</strong><small>ممارسات برمجية آمنة</small></div><div class="card"><strong>Permission Review</strong><small>مراجعة الصلاحيات</small></div><div class="card"><strong>Input Validation</strong><small>التحقق من المدخلات</small></div><div class="card"><strong>Dependency Audit</strong><small>فحص الاعتماديات</small></div><div class="card"><strong>Privacy Protection</strong><small>حماية الخصوصية</small></div><div class="card"><strong>Authorized Testing</strong><small>اختبار الأنظمة المصرح بها فقط</small></div></div></section>
+<section id="terms" class="panel"><h1>شروط الاستخدام</h1><div class="card"><p>• استخدم الأدوات على الأنظمة والملفات التي تملكها أو لديك تصريح واضح لاختبارها.</p><p>• احترم خصوصية الآخرين ولا تجمع بياناتهم دون علمهم وموافقتهم.</p><p>• احترم الملكية الفكرية والتراخيص.</p><p>• المستخدم مسؤول عن مراجعة واختبار أي كود قبل نشره.</p></div></section>
+<section id="settings" class="panel"><h1>الإعدادات</h1><div class="card"><strong>المظهر</strong><small>أسود / أحمر نيون · تصميم متجاوب للجوال</small></div><p><button id="reset">إعادة ضبط الملاحظات المحفوظة</button></p><p class="muted">إعادة الضبط تمسح الملاحظات المحلية فقط.</p></section>
+<section id="about" class="panel"><h1>حول CART3R.JAILBREAK</h1><div class="card"><strong>Developer Command Center</strong><p class="muted">واجهة مساعدة لتنظيم أوامر التطوير وملاحظات المشاريع. تعمل داخل المتصفح ولا تتصل بخادم خارجي.</p><small>Version 2.1 · Mobile Ready</small></div></section>
+<footer>واجهة تجريبية محلية · لا تجمع جهات اتصال أو موقعاً أو صوراً</footer>
+</main>
+<script>
+const commands=['/help','/menu','/code','/debug','/explain','/optimize','/review','/build','/status','/reset'];
+const list=document.getElementById('commandList');
+function render(q=''){list.innerHTML='';commands.filter(x=>x.includes(q.toLowerCase())).forEach(x=>{let row=document.createElement('div');row.className='cmd';let c=document.createElement('code');c.textContent=x;let b=document.createElement('button');b.className='copy';b.textContent='نسخ';b.onclick=async()=>{try{await navigator.clipboard.writeText(x);b.textContent='تم النسخ';setTimeout(()=>b.textContent='نسخ',1000)}catch(e){b.textContent='حدد الأمر يدوياً'}};row.append(c,b);list.append(row)})}
+render();document.getElementById('filter').addEventListener('input',e=>render(e.target.value));
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>show(b.dataset.jump));
+const editor=document.getElementById('editor');editor.value=localStorage.getItem('cart3r_notes')||'';
+document.getElementById('saveNote').onclick=()=>{localStorage.setItem('cart3r_notes',editor.value);document.getElementById('saveState').textContent='تم الحفظ على هذا الجهاز.'};
+document.getElementById('clearNote').onclick=()=>{editor.value='';document.getElementById('saveState').textContent=''};
+document.getElementById('reset').onclick=()=>{localStorage.removeItem('cart3r_notes');editor.value='';alert('تم مسح الملاحظات المحلية.')};
+</script></body></html>
